@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Worker {
+  id         String   @id @default(uuid())
+  fullName   String
+  positionId String
+
+  position   Position @relation(fields: [positionId], references: [id])
+  journals   Journal[]
+
+  createdAt  DateTime @default(now())
+}
+
+model Position {
+  id      String   @id @default(uuid())
+  name    String   @unique
+
+  workers Worker[]
+}
+
+model WorkType {
+  id       String @id @default(uuid())
+  name     String @unique
+
+  journals Journal[]
+}
+
+model Journal {
+  id          String   @id @default(uuid())
+  date        DateTime
+  volume      Float
+  unit        Unit
+
+  workerId    String
+  worker      Worker   @relation(fields: [workerId], references: [id])
+
+  workTypeId  String
+  workType    WorkType @relation(fields: [workTypeId], references: [id])
+
+  createdAt   DateTime @default(now())
+}
+
+enum Unit {
+  M3
+  M2
+  M
+  KG
+  T
+  PCS
+}
