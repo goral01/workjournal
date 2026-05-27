@@ -1,5 +1,7 @@
 Стек технологий:
+
 Backend
+
 NestJS
 Prisma ORM
 PostgreSQL
@@ -7,6 +9,7 @@ Swagger
 Docker
 
 Frontend
+
 React
 TypeScript
 Material UI
@@ -21,4 +24,5 @@ NestJS выбран из-за удобной модульной архитект
 Запуск:
 
 cd workjournal
+
 docker compose up --build
